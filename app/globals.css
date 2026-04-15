@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: "Spectral", Georgia, serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  /* Deep earth palette — roofing heritage, Central Valley craft */
+  --color-earth-950: oklch(0.12 0.035 35);
+  --color-earth-900: oklch(0.16 0.040 35);
+  --color-earth-800: oklch(0.22 0.038 38);
+  --color-earth-700: oklch(0.30 0.035 40);
+  --color-earth-600: oklch(0.40 0.030 42);
+
+  --color-cream-50: oklch(0.98 0.008 72);
+  --color-cream-100: oklch(0.96 0.012 70);
+  --color-cream-200: oklch(0.92 0.015 68);
+
+  --color-terracotta-400: oklch(0.70 0.13 48);
+  --color-terracotta-500: oklch(0.62 0.14 46);
+  --color-terracotta-600: oklch(0.54 0.13 44);
+
+  --color-gold-400: oklch(0.80 0.12 82);
+  --color-gold-500: oklch(0.74 0.14 82);
+  --color-gold-600: oklch(0.66 0.14 80);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: oklch(0.98 0.008 72) !important;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: oklch(0.18 0.035 38);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
